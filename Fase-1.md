@@ -1,0 +1,51 @@
+## Criação de uma aplicação web minima com Spring Boot
+
+1. Crie um diretório com nome ```spring-boot```
+2. Dentro deste diretório crie a estrutura de um projeto maven:
+    ````
+    $ mkdir -p src/main/java 
+    $ mkdir -p src/main/resurces
+    
+    $ mkdir -p src/test/java 
+    $ mkdir -p src/resources/java  
+    ````
+3. Copie para a raiz do projeto este [pom.xml](https://gist.github.com/diegoicosta/86e9ad94d5b795de5d8a08f471df8167)
+4. Crie um controller 
+    ````
+    package moip.poc.web;
+
+    import org.springframework.web.bind.annotation.RequestMapping;
+    import org.springframework.web.bind.annotation.RestController;
+
+    @RestController
+    public class HelloController {
+
+        @RequestMapping("/")
+        public String home() {
+            return "Hello World!";
+        }
+    }
+    ````
+5. Crie uma classe que inicie a aplicação
+    ````
+    package moip.poc;
+    
+    import org.springframework.boot.SpringApplication;
+    import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+    import org.springframework.context.annotation.ComponentScan;
+    import org.springframework.context.annotation.Configuration;
+    
+    @Configuration
+    @EnableAutoConfiguration
+    @ComponentScan
+    public class ApplicationStart {
+    
+        public static void main(String[] args) throws Exception {
+            SpringApplication.run(ApplicationStart.class, args);
+        }
+    }
+    ````
+6. Inicie a aplicação com o comando: ```$ mvn spring-boot:run```
+6. Abra o browser e vá em [http://localhost:8080](http://localhost:8080)
+
+
