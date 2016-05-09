@@ -94,7 +94,7 @@ Nossa aplicação não faz grande coisa, eu sei, mas nunca é demais ter um test
             <scope>test</scope>
         </dependency>
     ````
-2. em ``src/test/java`` crie o pacote `moip.poc.web` e dentro dele a seguinte classe de teste
+2. em ``src/test/java`` crie o pacote `grana.web` e dentro dele a seguinte classe de teste
     ````java
     package grana.web;
     
