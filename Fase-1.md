@@ -1,4 +1,4 @@
-## Criação de uma aplicação web minima com Spring Boot
+## Aplicação web minima com Spring Boot
 
 1. Crie um diretório com nome ```spring-boot```
 2. Dentro deste diretório crie a estrutura de um projeto maven:
@@ -46,6 +46,27 @@
     }
     ````
 6. Inicie a aplicação com o comando: ```$ mvn spring-boot:run```
-6. Abra o browser e vá em [http://localhost:8080](http://localhost:8080)
+7. Abra o browser e vá em [http://localhost:8080](http://localhost:8080)
 
+### Melhoria 
+A aplicação como esta, embora funcional, depende do maven até mesmo para ser iniciada. Nada de ruim nisso se estivermos ainda em desenvolvimento. Para torná-la independente, é necessário um pequeno ajuste. 
 
+1. Inclua no pom.xml o seguinte:
+
+    ````
+    <build>
+     ...
+        <plugins>
+         ...
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+         ...
+        </plugins>
+    ...
+    </build>
+    ````
+1. Faça o build da aplicação com o maven: ``$ mvn clean package``
+1. Em seguida, suba a aplicação com: ``$ java -jar ./target/spring-boot-1.0.0.jar``
+1. Abra o browser e vá em [http://localhost:8080](http://localhost:8080)
