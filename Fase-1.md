@@ -80,7 +80,7 @@ A aplicação como esta, embora funcional, depende do maven até mesmo para ser 
 ### Test Automatizado
 Nossa aplicação não faz grande coisa, eu sei, mas nunca é demais ter um teste automatizado. Demonstrar como isso pode ser feito é mostrado a seguir, 
 
-1. Inclua essas novas dependências no pom.xm
+1. Inclua essas novas dependências no pom.xml
     ````xml
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -138,3 +138,6 @@ Nossa aplicação não faz grande coisa, eu sei, mas nunca é demais ter um test
     }
 
     ````
+
+#### Referências
+* https://www.jayway.com/2014/07/04/integration-testing-a-spring-boot-application/
