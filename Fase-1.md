@@ -4,10 +4,10 @@
 2. Dentro deste diretório crie a estrutura de um projeto maven:
     ````shell
     $ mkdir -p src/main/java 
-    $ mkdir -p src/main/resurces
+    $ mkdir -p src/main/resources
     
     $ mkdir -p src/test/java 
-    $ mkdir -p src/resources/java  
+    $ mkdir -p src/test/resources/java  
     ````
 3. Copie para a raiz do projeto este [pom.xml](https://gist.github.com/diegoicosta/86e9ad94d5b795de5d8a08f471df8167)
 4. Crie um controller 
