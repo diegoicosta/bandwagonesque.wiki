@@ -164,7 +164,8 @@ O banco de dados esta *embedded* na aplicação e somente é acessível quando a
 *ps: Ao derrubar a aplicação, o banco também cai*
 
 ### Juntando os pontos: REST + Banco de dados
-Até agora temos: 
+Até agora temos:
+
 1. Um *end-point* REST em `/` que retorna uma saudação "Hello World!" em forma de json
 1. Um *Repository* para a *Entidade* `Entry` que pode fazer **CRUD**
 
@@ -176,7 +177,7 @@ Falta integrar *end-points* REST com as ações possíveis da entidade `Entry`
 * **PUT** `/entry/{id}` (altera lançamento do id específico com o json passado no body da requisição)
 * **DELETE** `/entry/{id}` (remove o lançamento com o id específico)
 
-#### END-POINT GET entry/{id}
+#### GET entry/{id}
 Este é o mais fácil.
 1. Crie o seguinte Controller
  
@@ -205,12 +206,12 @@ Este é o mais fácil.
 1. Suba a aplicação: `$ java -jar ./target/spring-grana.1.0.0.jar`
 1. Acesse novamente o console do banco de dados H2 e pegue o `id` do registro inserido anteriormente na tabela `entry`
 1. Em outra janela do browser http://localhost:8080/entry/{id}
-1. Espera-se que um json desse tipo apareça
+1. Espera-se que um json deste tipo apareça
 
     ````json
 {
     id: 1,
-    description: "Teste de lancamento",
+    description: "Teste de Lancamento",
     amount: 525
 }
     ````
