@@ -40,7 +40,7 @@ Salvar algo em banco de dados pode ser feito de várias maneiras, a mais comum �
 Como já foi dito, **Entidade** é um tipo especial de objeto que representa um registro em uma tabela de banco de dados. Por ter essa característica especial, a classe a ser criada deve ter algumas *annotations* que marcam esta classe como uma entidade.
 
 #### Entidade: Lançamento Financeiro (Entry) 
-Esta entidade identifica um débito ou crédito. No banco de dados existirá uma tabela com este nome e cada registro é um *Entidade*  que terá como atributos: identificador único, um valor é uma descrição.
+Esta entidade identifica um débito ou crédito. No banco de dados existirá uma tabela com este nome e cada registro é um *Entidade* que terá como atributos: um id único, valor é uma descrição.
  
 1. Crie uma classe que represente este lançamento
     ````java
@@ -66,9 +66,9 @@ Esta entidade identifica um débito ou crédito. No banco de dados existirá uma
     ````
 
 ### Repositório 
-Em um banco de dados usual você criaria uma *cláusula insert* na tabela `entry` e um novo registro seria criado. Como estamos em um programa Orientado à Objetos, usando JPA, a maneira obviamente não vai ser essa.  
-Temos a entidade `Entry`, mas como ela será salva no banco de dados ?  
-*Spring* facilita muito este trabalho fornecendo o conceito de **Repositório** que fará a *"magica"* de salvar uma `entry` no nosso banco de dados `H2`.
+Em um banco de dados usual você criaria uma *cláusula insert* na tabela `entry` e um novo registro seria criado. Em um programa Orientado à Objetos usando JPA, a maneira obviamente não vai ser essa.  
+Há a entidade `Entry`, mas como ela será salva no banco de dados ?  
+*Spring* facilita muito este trabalho fornecendo o conceito de **Repositório** que fará a *"magica"* de salvar uma `entry` no banco de dados `H2`.
 
 1. Crie uma interface *Repository* vinculada à Entry
 
@@ -153,19 +153,20 @@ Temos a entidade `Entry`, mas como ela será salva no banco de dados ?
 1. Execute o build `$ mvn clean package`
 
 ### Acessando o Banco de Dados H2
-O banco de dados esta *embedded* na aplicação, portanto somente é acessível quando a aplicação estiver up. 
+O banco de dados esta *embedded* na aplicação e somente é acessível quando a aplicação estiver up. 
 
-1. Suba a aplicação: ``$ java -jar ./target/spring-grana.1.0.0.jar` 
+1. Suba a aplicação: `$ java -jar ./target/spring-grana.1.0.0.jar` 
 1. Confirme que esta ok em http://localhost:8080
 1. Abra uma outra janela em http://localhost:8082/h2-console
 1. Altere o campo *JDBC URL* para `jdbc:h2:file:~/grana` e clique em *Connect* e o console do H2 aparecerá
 1. Faça um insert na tabela `entry`
+
 *ps: Ao derrubar a aplicação, o banco também cai*
 
 ### Juntando os pontos: REST + Banco de dados
 Até agora temos: 
 1. Um *end-point* REST em `/` que retorna uma saudação "Hello World!" em forma de json
-1. Um *Repository* para a *Entidade* `Entry` que pode fazer CRUD
+1. Um *Repository* para a *Entidade* `Entry` que pode fazer **CRUD**
 
 Falta integrar *end-points* REST com as ações possíveis da entidade `Entry`
 
@@ -201,16 +202,16 @@ Este é o mais fácil.
     }
     ````
 1. Faça novamente o build da aplicação: `$ mvn clean package`
-1. Suba a aplicação: ``$ java -jar ./target/spring-grana.1.0.0.jar`
+1. Suba a aplicação: `$ java -jar ./target/spring-grana.1.0.0.jar`
 1. Acesse novamente o console do banco de dados H2 e pegue o `id` do registro inserido anteriormente na tabela `entry`
 1. Em outra janela do browser http://localhost:8080/entry/{id}
 1. Espera-se que um json desse tipo apareça
 
     ````json
 {
-id: 1,
-description: "Teste de lancamento",
-amount: 525
+    id: 1,
+    description: "Teste de lancamento",
+    amount: 525
 }
     ````
 
