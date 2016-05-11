@@ -179,6 +179,7 @@ Falta integrar *end-points* REST com as ações possíveis da entidade `Entry`
 
 #### GET entry/{id}
 Este é o mais fácil.
+
 1. Crie o seguinte Controller
  
     ````java
@@ -210,9 +211,9 @@ Este é o mais fácil.
 
     ````json
 {
-    id: 1,
-    description: "Teste de Lancamento",
-    amount: 525
+    "id": 1,
+    "description": "Teste de Lancamento",
+    "amount": 525
 }
     ````
 
