@@ -52,3 +52,9 @@ Este é o mais fácil.
     "amount": 525
 }
     ````
+
+#### Referências
+* https://spring.io/guides/tutorials/bookmarks/
+* https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-testing.html
+* https://www.jayway.com/2014/07/04/integration-testing-a-spring-boot-application/
+* http://blog.czeczotka.com/2015/01/20/spring-mvc-integration-test-with-rest-assured-and-mockmvc/
