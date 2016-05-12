@@ -21,7 +21,7 @@ Salvar algo em banco de dados pode ser feito de várias maneiras, a mais comum �
     ````
 1. Repare a dependência `h2`. Este é um banco de dados relacional que roda junto com a aplicação (*embedded*),  Por simplicidade estamos usando ele (nada precisa ser instalado/criado), mas poderia ser um banco mysql. JPA abstrai em grande parte as particularidades dos vários possíveis bancos relacionais.
 
-1. Configuração de acesso ao banco com arquivo `application.properties` em `src\main\resources`
+1. Configuração de acesso ao banco de *"produção"* com arquivo `application.properties` em `src\main\resources`
     
     ````properties
     spring.datasource.initialize=true
@@ -33,7 +33,7 @@ Salvar algo em banco de dados pode ser feito de várias maneiras, a mais comum �
     
     spring.jpa.hibernate.ddl-auto=update
     ````
-1. A configuração acima define que um banco de nome `grana` será criado e gravado em seu `home` *(~)* e o esquema de tabelas será atualizado cada vez que sua aplicação subir (`spring.jpa.hibernate.ddl-auto=update`). Por default, um banco *embedded* como o H2 seria recriado a cada restart.
+1. A configuração acima define que um banco de nome `grana` será criado e gravado em seu `home` *(~)* e o esquema de tabelas será atualizado cada vez que sua aplicação subir (`spring.jpa.hibernate.ddl-auto=update`). Por default, um banco *embedded* como o H2 seria recriado a cada restart pelo Spring.
 
 ### Criando uma ENTIDADE 
 
@@ -44,7 +44,7 @@ Esta entidade identifica um débito ou crédito. No banco de dados existirá uma
  
 1. Crie uma classe que represente este lançamento
     ````java
-    package grana.entry;
+    package grana.entry.domain;
     
     import javax.persistence.Entity;
     import javax.persistence.GeneratedValue;
@@ -64,31 +64,32 @@ Esta entidade identifica um débito ou crédito. No banco de dados existirá uma
         // sets ...
     }
     ````
+1. Essas *Annotations* sinalizam que uma tabela de nome `entry` existe e que o campo `id` é uma unique key auto-incrementada pelo próprio banco de dados. Existirá também os campos `description` e `amount`.
 
 ### Repositório 
-Em um banco de dados usual você criaria uma *cláusula insert* na tabela `entry` e um novo registro seria criado. Em um programa Orientado à Objetos usando JPA, a maneira obviamente não vai ser essa.  
+Acessando diretamente um banco de dados você criaria uma *cláusula insert* na tabela `entry` e um novo registro seria criado. Em um programa Orientado à Objetos usando JPA, a maneira obviamente não vai ser essa.  
 Há a entidade `Entry`, mas como ela será salva no banco de dados ?  
-*Spring* facilita muito este trabalho fornecendo o conceito de **Repositório** que fará a *"magica"* de salvar uma `entry` no banco de dados `H2`.
+*Spring* facilita muito este trabalho fornecendo o conceito de **Repositório** que fará a *"magica"* de salvar uma `entry` no banco de dados.
 
 1. Crie uma interface *Repository* vinculada à Entry
 
     ````java
-    package grana.entry;
+    package grana.entry.domain;
     
     import org.springframework.data.repository.JpaRepository;
     
     public interface EntryRepository extends JpaRepository<Entry, Long> {
     
     }
-
     ````
 1. Apenas isso é suficiente para fazer um **CRUD** na tabela `entry`. Ao estender `JpaRepository`, os metódos `save`, `update`, `delete` e `find` podem ser usados. 
 
 
-
 ### Testando 
 
-*Testar o Repositório implica em usar o banco de dados, logo, como é um componente externo à aplicação, trata-se de um teste de integração.  Testes devem ser alto-suficientes, ou seja, devem garantir que as pré-condições para seu sucesso existam e que possam ser executados aleatóriamente e até mesmo em paralelo.*
+Testes devem ser alto-suficientes, ou seja, devem garantir que as pré-condições para seu sucesso existam e que possam ser executados aleatóriamente e até mesmo em paralelo.   
+Testar o Repositório implica em usar um banco de dados e este banco não dever ser o mesmo de produção. Tipicamente, esses são testes de integração que exigem um banco usado para esses testes disponível no ambiente onde o build for feito (lembre-se, um build para produção não é gerado na sua maquina).   
+Uma alternativa é usar um banco em memória que sube automaticamente pelo próprio teste, sem nenhuma dependência com o ambiente onde esta sendo executado. Não é o 100% ideal porque um banco em memória não é igual ao banco de produção, mas algum teste é melhor que teste nenhum.
 
 1. Configuração de banco específica a ser usada no teste com arquivo `application.properties` em `src\test\resources`
     
@@ -100,10 +101,11 @@ Há a entidade `Entry`, mas como ela será salva no banco de dados ?
     spring.datasource.password=
     spring.datasource.auto-commit=false
     ````
+1. Repare que esta configuração é um pouco diferente de produção (`src\main\resources\application.properties`). Este banco continua sendo o `H2` mas em memória `jdbc:h2:mem:grana`
 2. Classe de teste `EntryRepositoryTest`
 
     ````java
-    package grana.entry;
+    package grana.entry.domain;
     
     import grana.ApplicationStart;
     import org.junit.Test;
@@ -113,10 +115,10 @@ Há a entidade `Entry`, mas como ela será salva no banco de dados ?
     import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
     import org.springframework.transaction.annotation.Transactional;
     
-    import static org.hamcrest.CoreMatchers.not;
-    import static org.hamcrest.CoreMatchers.notNullValue;
+    import java.util.List;
+    
+    import static org.hamcrest.CoreMatchers.*;
     import static org.junit.Assert.assertThat;
-    import static org.junit.Assert.fail;
     
     @RunWith(SpringJUnit4ClassRunner.class)
     @SpringApplicationConfiguration(classes = ApplicationStart.class)
@@ -130,7 +132,13 @@ Há a entidade `Entry`, mas como ela será salva no banco de dados ?
         public void repositoryIsNotNull() {
             assertThat(repository, notNullValue());
         }
-
+    
+        @Test
+        public void findByIdWhenNotExists() {
+            Entry entry = repository.findOne(666L);
+            assertThat(entry, is(nullValue()));
+        }
+    
         @Test
         public void findNoEntriesWhenEmpty() {
             List<Entry> entries = repository.findAll();
@@ -146,7 +154,7 @@ Há a entidade `Entry`, mas como ela será salva no banco de dados ?
     
             assertThat(entry.getId(), not(0));
             assertThat(repository.findOne(entry.getId()), notNullValue());
-        }
+        }    
     }
 
     ````
