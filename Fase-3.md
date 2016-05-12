@@ -1,1 +1,53 @@
-ewew
+### Juntando os pontos: REST + Banco de dados
+Até agora temos:
+
+1. Um *end-point* REST em `/` que retorna uma saudação "Hello World!" em forma de json
+1. Um *Repository* para a *Entidade* `Entry` que pode fazer **CRUD**
+
+Falta integrar *end-points* REST com as ações possíveis da entidade `Entry`
+
+* **GET** `/entry` (retornar uma lista dos últimos lançamentos) 
+* **GET** `/entry/{id}` (retornar o lançamento com o id) 
+* **POST** `/entry` (cria novo lançamento com json a ser passado no body da requisição)
+* **PUT** `/entry/{id}` (altera lançamento do id específico com o json passado no body da requisição)
+* **DELETE** `/entry/{id}` (remove o lançamento com o id específico)
+
+#### GET entry/{id}
+Este é o mais fácil.
+
+1. Crie o seguinte Controller
+ 
+    ````java
+    package grana.entry;
+    
+    import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.web.bind.annotation.*;
+    
+    @RestController
+    public class EntryController {
+    
+        @Autowired
+        private EntryRepository repository;
+        
+        @RequestMapping(value = "/entry/{id}", method = RequestMethod.GET)
+        public @ResponseBody Entry findById(@PathVariable("id") long id) {
+    
+            Entry entry = repository.findOne(id);
+            System.out.println(entry);
+            return entry;
+        }
+    }
+    ````
+1. Faça novamente o build da aplicação: `$ mvn clean package`
+1. Suba a aplicação: `$ java -jar ./target/spring-grana.1.0.0.jar`
+1. Acesse novamente o console do banco de dados H2 e pegue o `id` do registro inserido anteriormente na tabela `entry`
+1. Em outra janela do browser http://localhost:8080/entry/{id}
+1. Espera-se que um json deste tipo apareça
+
+    ````json
+{
+    "id": 1,
+    "description": "Teste de Lancamento",
+    "amount": 525
+}
+    ````
