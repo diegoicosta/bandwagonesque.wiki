@@ -1,9 +1,10 @@
-### Juntando os pontos: REST + Banco de dados
+### REST + Banco de dados
 Até agora temos:
 
 1. Um *end-point* REST em `/` que retorna uma saudação "Hello World!" em forma de json
 1. Um *Repository* para a *Entidade* `Entry` que pode fazer **CRUD**
 
+O que, isoladamente, não tem utilidade alguma.
 Falta integrar *end-points* REST com as ações possíveis da entidade `Entry`
 
 * **GET** `/entry` (retornar uma lista dos últimos lançamentos) 
