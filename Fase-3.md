@@ -53,6 +53,28 @@ Este é o mais fácil.
 }
     ````
 
+#### GET entry/
+1. Listagem de entries
+
+    ````java
+    @RequestMapping(value = "/entry", method = RequestMethod.GET)
+    public @ResponseBody Collection<Entry> findAll() {
+        return repository.findAll();
+    }
+    ````
+
+#### POST entry/
+1. Criação de entry
+
+    ````java
+    @RequestMapping(value = "/entry", method = RequestMethod.POST)
+    public @ResponseBody Entry create(@RequestBody Entry entry) {
+        System.out.println(entry);
+        Entry newEntry = repository.save(entry);
+        return newEntry;
+    } 
+    ````
+
 #### Referências
 * https://spring.io/guides/tutorials/bookmarks/
 * https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-testing.html
