@@ -42,7 +42,7 @@ Este é o mais fácil.
     }
     ````
 1. Faça novamente o build da aplicação: `$ mvn clean package`
-1. Suba a aplicação: `$ java -jar ./target/spring-grana.1.0.0.jar`
+1. Suba a aplicação: `$ java -jar ./target/minha-grana.1.0.0.jar`
 1. Acesse novamente o console do banco de dados H2 e pegue o `id` do registro inserido anteriormente na tabela `entry`
 1. Em outra janela do browser http://localhost:8080/entry/{id}
 1. Espera-se que um json deste tipo apareça
