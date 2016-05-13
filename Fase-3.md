@@ -36,7 +36,6 @@ Este é o mais fácil.
         
         @RequestMapping(value = "/entry/{id}", method = RequestMethod.GET)
         public @ResponseBody Entry findById(@PathVariable("id") long id) {
-    
             Entry entry = repository.findOne(id);
             return entry;
         }
@@ -89,6 +88,7 @@ Testes de integração são os mais próximos do ambiente de produção e por co
 Testes unitários são mais focados em partes especificas internas da aplicação e procuram isolar aquilo que não é o objetivo do teste. Usar *Mocks*, *stubs* são maneiras desse isolamento ser obtido. Por ignorarem aspectos externos da unidade testada, estes testes costumam ser mais rápidos, baratos e fáceis de serem criados. São sempre executados na maquina do desenvolvedor. 
 
 O mundo perfeito é ter testes de integração sendo criados como testes unitários, o que não é simples de ser atingido. Spring facilita esta proximidade ...
+
 
 
 
