@@ -38,7 +38,6 @@ Este é o mais fácil.
         public @ResponseBody Entry findById(@PathVariable("id") long id) {
     
             Entry entry = repository.findOne(id);
-            System.out.println(entry);
             return entry;
         }
     }
