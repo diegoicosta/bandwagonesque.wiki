@@ -163,7 +163,7 @@ Uma alternativa é usar um banco em memória que sube automaticamente pelo próp
 ### Acessando o Banco de Dados H2
 O banco de dados esta *embedded* na aplicação e somente é acessível quando a aplicação estiver up. 
 
-1. Suba a aplicação: `$ java -jar ./target/spring-grana.1.0.0.jar` 
+1. Suba a aplicação: `$ java -jar ./target/minha-grana.1.0.0.jar` 
 1. Confirme que esta ok em http://localhost:8080
 1. Abra uma outra janela em http://localhost:8082/h2-console
 1. Altere o campo *JDBC URL* para `jdbc:h2:file:~/grana` e clique em *Connect* e o console do H2 aparecerá
