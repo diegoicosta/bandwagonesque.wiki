@@ -34,7 +34,7 @@ Este é o mais fácil.
         @Autowired
         private EntryRepository repository;
         
-        @RequestMapping(value = "/entry/{id}", method = RequestMethod.GET)
+        @RequestMapping(value = "/entry/{id}", method = RequestMethod.GET, produces = "application/json")
         public @ResponseBody Entry findById(@PathVariable("id") long id) {
             Entry entry = repository.findOne(id);
             return entry;
@@ -54,6 +54,30 @@ Este é o mais fácil.
     "amount": 525
 }
     ````
+*Mas, e esse a entry do ID indicado não existir ?* 
+
+A solução mais apropriada é usar os status HTTP para sinalizar isso: **404 = NOT_FOUND**  
+Uma pequena melhoria no controller basta para resolver isso.
+
+````java
+
+    @RequestMapping(value = "/entry/{id}", method = RequestMethod.GET, produces = "application/json")
+    public @ResponseBody Entry findById(@PathVariable("id") long id) {
+
+        Entry entry = repository.findOne(id);
+        if (entry == null) {
+            throw new EntryNotFound("No entry with id");
+        }
+        return entry;
+    }
+
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    class EntryNotFound extends RuntimeException {
+        public EntryNotFound(String message) {
+            super(message);
+        }
+    }
+````
 
 #### GET entry/
 1. Listagem de entries
