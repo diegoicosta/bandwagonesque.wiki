@@ -70,7 +70,7 @@ A aplicação como esta, embora funcional, depende do maven até mesmo para ser 
     </build>
     ````
 1. Faça o build da aplicação com o maven: ``$ mvn clean package``
-1. Em seguida, suba a aplicação com: ``$ java -jar ./target/spring-grana-1.0.0.jar``
+1. Em seguida, suba a aplicação com: ``$ java -jar ./target/minha-grana-1.0.0.jar``
 1. Abra o browser e vá em [http://localhost:8080](http://localhost:8080)
 
 #### Referências
