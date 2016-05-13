@@ -1,6 +1,6 @@
 ## Aplicação web minima com Spring Boot
 
-1. Crie um diretório com nome ```spring-grana```
+1. Crie um diretório com nome ```minha-grana```
 2. Dentro deste diretório crie a estrutura de um projeto maven:
     ````shell
     $ mkdir -p src/main/java 
