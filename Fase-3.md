@@ -77,6 +77,21 @@ Este é o mais fácil.
 
 ### Testando
 
+Testes são feitos em níveis diferentes e cada um tem um certo propósito e cobrem aspectos diferentes da aplicação.     
+Quantos mais próximo do ambiente real de execução da aplicação, melhor. A chance de surpresas diminui com esta proximidade, mas há custos envolvidos: Ambiente de execução destes testes é mais complexo, caro e o tempo de execução maior.  
+
+#### Unitário x Integração
+É comum uma divisão entre testes unitários e testes de integração.   
+Testes de integração são os mais próximos do ambiente de produção e por conta das características já descritas, não são executados na maquina do desenvolvedor, mas sim em um servidor de integração responsável pela geração dos builds que irá gerar as instalações nos ambientes de testes ou produção.   
+Testes unitários são mais focados em partes especificas internas da aplicação e procuram isolar aquilo que não é o objetivo do teste. Usar *Mocks*, *stubs* são maneiras desse isolamento ser obtido. Por ignorarem aspectos externos da unidade testada, estes testes costumam ser mais rápidos, baratos e fáceis de serem criados. São sempre executados na maquina do desenvolvedor. 
+
+O mundo perfeito é ter testes de integração sendo criados como testes unitários, o que não é simples de ser atingido. Spring facilita esta proximidade ...
+
+
+
+
+
+
 #### Referências
 * https://spring.io/guides/tutorials/bookmarks/
 * https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-testing.html
