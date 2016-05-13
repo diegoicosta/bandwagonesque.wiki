@@ -1,1 +1,1 @@
-Welcome to the spring-boot wiki!
+![](http://s32.postimg.org/jk9vqbvnp/bandwanoguesque.jpg)
