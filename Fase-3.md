@@ -95,7 +95,6 @@ Uma pequena melhoria no controller basta para resolver isso.
     ````java
     @RequestMapping(value = "/entry", method = RequestMethod.POST)
     public @ResponseBody Entry create(@RequestBody Entry entry) {
-        System.out.println(entry);
         Entry newEntry = repository.save(entry);
         return newEntry;
     } 
@@ -113,6 +112,52 @@ Testes unitários são mais focados em partes especificas internas da aplicaçã
 
 O mundo perfeito é ter testes de integração sendo criados como testes unitários, o que não é simples de ser atingido. Spring facilita esta proximidade ...
 
+#### Testando  EntryController
+
+````java
+package grana.entry.web;
+
+import grana.ApplicationStart;
+import grana.entry.domain.Entry;
+import grana.entry.domain.EntryRepository;
+import org.apache.http.HttpStatus;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.SpringApplicationConfiguration;
+import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
+import org.springframework.test.context.web.WebAppConfiguration;
+import org.springframework.web.context.WebApplicationContext;
+
+import java.util.Random;
+
+import static com.jayway.restassured.module.mockmvc.RestAssuredMockMvc.*;
+import static org.hamcrest.Matchers.*;
+import static org.springframework.test.web.servlet.setup.MockMvcBuilders.webAppContextSetup;
+
+@RunWith(SpringJUnit4ClassRunner.class)
+@SpringApplicationConfiguration(classes = ApplicationStart.class)
+@WebAppConfiguration
+public class EntryControllerTest {
+
+    @Autowired
+    private WebApplicationContext webApplicationContext;
+
+    @Before
+    public void before() {
+        mockMvc(webAppContextSetup(webApplicationContext).build());
+    }
+
+    @Test
+    public void findByIdWhenNotExists()  {
+        given()
+            .when().get("/entry/666")
+                .then()
+                .statusCode(HttpStatus.SC_NOT_FOUND);
+    }
+}
+````
 
 
 
