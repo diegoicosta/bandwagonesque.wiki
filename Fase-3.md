@@ -114,6 +114,26 @@ O mundo perfeito é ter testes de integração sendo criados como testes unitár
 
 #### Testando  EntryController
 
+Antes de criar o teste, inclua estas duas dependências no `pom.xml`
+
+````xml
+        <dependency>
+            <groupId>com.jayway.restassured</groupId>
+            <artifactId>rest-assured</artifactId>
+            <version>2.9.0</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.jayway.restassured</groupId>
+            <artifactId>spring-mock-mvc</artifactId>
+            <version>2.9.0</version>
+            <scope>test</scope>
+        </dependency>
+````
+
+Crie então a classe abaixo
+ 
 ````java
 package grana.entry.web;
 
@@ -159,7 +179,30 @@ public class EntryControllerTest {
 }
 ````
 
+Neste teste estamos usando um pouco mais do que *Spring*. ***RestAssured*** melhora muito a maneira de se fazer "asserts" e deixa muito mais fácil o entendimento do que esta sendo feito. 
 
+Um teste mais interessante agora. Ao invés de um NOT_FOUND, vai retornar uma `entry`.
+
+````java
+    @Test
+    public void findOneEntry() throws Exception {
+        Entry entry = createEntry() ;
+
+        given()
+            .when().get("/entry/" + entry.getId())
+                .then().statusCode(HttpStatus.SC_OK)
+                .body("description", equalTo(entry.getDescription()))
+                .body("amount", equalTo(entry.getAmount()));
+
+    }
+
+    private Entry createEntry() {
+        Entry entry = new Entry();
+        entry.setAmount(new Random().nextInt());
+        entry.setDescription("Lancamento qualquer");
+        return repository.save(entry);
+    }
+````
 
 
 
