@@ -19,11 +19,15 @@ Este é o mais fácil.
 1. Crie o seguinte Controller
  
     ````java
-    package grana.entry;
+    package grana.entry.web;
     
+    import grana.entry.domain.Entry;
+    import grana.entry.domain.EntryRepository;
     import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.http.HttpStatus;
     import org.springframework.web.bind.annotation.*;
-    
+    import java.util.Collection;
+
     @RestController
     public class EntryController {
     
